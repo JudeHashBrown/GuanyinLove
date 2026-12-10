@@ -291,6 +291,41 @@
           </details>
         </div>
       </section>
+
+      <section class="community-section" id="community" aria-labelledby="community-title">
+        <div class="section-heading">
+          <p class="section-kicker">SHARED BY THOSE WHO ASKED</p>
+          <h2 id="community-title">How this has helped others</h2>
+          <p>Real words from people who drew a lot here. Nothing posted below is ever edited or removed — accurate or not, that is for you to decide.</p>
+        </div>
+
+        <div class="community-stats">
+          <div><strong id="stat-visitors">—</strong><span>people have visited</span></div>
+          <div><strong id="stat-readings">—</strong><span>readings given so far</span></div>
+        </div>
+
+        <div class="feedback-list" id="feedback-list" aria-live="polite"></div>
+
+        <form class="feedback-form" id="feedback-form" novalidate>
+          <p class="feedback-form-kicker">Leave your own feedback</p>
+
+          <div class="feedback-row">
+            <label for="feedback-name">Your name (optional)</label>
+            <input id="feedback-name" type="text" maxlength="60" autocomplete="off" placeholder="Anonymous">
+          </div>
+
+          <div class="feedback-row">
+            <label for="feedback-message">Was this reading helpful? What happened?</label>
+            <textarea id="feedback-message" maxlength="600" rows="3" required placeholder="Share your experience..."></textarea>
+          </div>
+
+          <input type="text" id="feedback-website" name="website" class="feedback-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <button class="primary-action" id="feedback-submit" type="submit">Share your feedback</button>
+          <p class="feedback-form-message" id="feedback-form-message" role="status"></p>
+          <p class="feedback-note">No name or contact info is required. Feedback posted here stays up permanently and is never deleted — accurate or not, visitors decide for themselves.</p>
+        </form>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -400,5 +435,6 @@
   <script src="js/plain.js?v=8"></script>
   <script src="js/whisper.js?v=8"></script>
   <script src="js/app.js?v=8"></script>
+  <script src="js/community.js?v=1"></script>
 </body>
 </html>

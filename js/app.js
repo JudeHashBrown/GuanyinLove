@@ -185,6 +185,14 @@ function track(name, params) {
   try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) { /* analytics is optional */ }
 }
 
+function recordReadingGiven() {
+  try {
+    if (window.guanyinCommunity && typeof window.guanyinCommunity.recordReading === 'function') {
+      window.guanyinCommunity.recordReading();
+    }
+  } catch (e) { /* community counter is optional */ }
+}
+
 function byId(id) {
   return document.getElementById(id);
 }
@@ -572,6 +580,7 @@ function handleGumroadReturn() {
     state.question = pending.question || '';
     showFullResult();
     track('paid_reading_unlocked');
+    recordReadingGiven();
     showToast(t('gumroadUnlocked'));
   } else {
     // Receipt opened in a different browser (e.g. Gmail app vs TikTok in-app browser),
@@ -629,6 +638,7 @@ function submitClaim(event) {
   resetPaymentHeading();
   showFullResult();
   track('paid_reading_unlocked');
+  recordReadingGiven();
   showToast(t('gumroadUnlocked'));
 }
 
@@ -674,6 +684,7 @@ function openPayment() {
   if (hasFreeTrial()) {
     safeStorageSet(STORAGE_KEYS.trial, 'used');
     track('free_reading_used', { lot: state.selectedFortune.id, topic: state.topic });
+    recordReadingGiven();
     showFullResult();
     showToast(t('trialGift'));
     return;
