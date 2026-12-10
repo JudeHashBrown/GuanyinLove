@@ -2763,3 +2763,60 @@ body.is-result-open {
   .feedback-list { grid-template-columns: 1fr; }
   .feedback-form { padding: 22px; }
 }
+
+.bazi-cross {
+  width: min(calc(100% - 48px), var(--content-width));
+  margin: 0 auto;
+  padding: 0 0 56px;
+}
+
+.bazi-cross .cross-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 36px 40px;
+  border: 1px solid rgba(225, 201, 141, 0.22);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, rgba(166, 58, 43, 0.1), rgba(255, 255, 255, 0.015));
+}
+
+.bazi-cross h2 {
+  margin: 6px 0 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.6vw, 28px);
+  font-weight: 500;
+}
+
+.bazi-cross .cross-card > div > p:last-child {
+  margin: 0;
+  max-width: 560px;
+  color: #c7c8bf;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.cross-card-btn {
+  flex: 0 0 auto;
+  padding: 14px 24px;
+  border: 1px solid var(--brass);
+  border-radius: 999px;
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.cross-card-btn:hover {
+  background: var(--brass);
+  color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .bazi-cross .cross-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 26px;
+  }
+}
