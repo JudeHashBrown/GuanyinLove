@@ -136,6 +136,7 @@ const I18N = {
     resultDisclaimer: 'Treat this reading as a prompt for reflection, not a guarantee about the future. For health, legal, investment or major life decisions, seek qualified professional advice.',
     copied: 'Reading copied',
     shareFallback: 'Share text copied',
+    shareThanks: 'Thank you for sharing! 🙏',
     paymentCancelled: 'Payment was cancelled. Your lot is still here.',
     paymentProcessing: 'Confirming payment. Please keep this page open…',
     paymentFailed: 'Payment did not complete. Please try again later.',
@@ -958,6 +959,7 @@ function endSample() {
 
 function closeResult(options) {
   const settings = options || {};
+  closeShareMenu();
   if (state.isSample) {
     endSample();
     if (settings.redraw) resetOracle();
@@ -1172,8 +1174,18 @@ function buildShareText() {
   ].join('\n');
 }
 
-async function copyResult(fallbackMessage) {
-  const text = buildShareText();
+function getShareCaption() {
+  return ((elements.shareCaptionInput && elements.shareCaptionInput.value) || '').trim();
+}
+
+function buildFullShareText() {
+  const caption = getShareCaption();
+  const base = buildShareText();
+  return caption ? caption + '\n\n' + base : base;
+}
+
+async function copyResult(fallbackMessage, withCaption) {
+  const text = withCaption ? buildFullShareText() : buildShareText();
   try {
     await navigator.clipboard.writeText(text);
     showToast(fallbackMessage || t('copied'));
@@ -1191,23 +1203,121 @@ async function copyResult(fallbackMessage) {
   }
 }
 
-async function shareResult() {
+function getShareUrl() {
+  return window.location.href.split('#')[0];
+}
+
+function openShareMenu() {
+  if (!elements.shareMenu) return;
+  elements.shareMenu.hidden = false;
+  elements.shareResult.setAttribute('aria-expanded', 'true');
+  document.addEventListener('click', handleShareMenuOutsideClick, true);
+}
+
+function closeShareMenu() {
+  if (!elements.shareMenu) return;
+  elements.shareMenu.hidden = true;
+  elements.shareResult.setAttribute('aria-expanded', 'false');
+  document.removeEventListener('click', handleShareMenuOutsideClick, true);
+}
+
+function handleShareMenuOutsideClick(event) {
+  if (elements.shareMenu.contains(event.target) || elements.shareResult.contains(event.target)) return;
+  closeShareMenu();
+}
+
+function toggleShareMenu() {
+  if (!elements.shareMenu) return;
+  if (elements.shareMenu.hidden) openShareMenu();
+  else closeShareMenu();
+}
+
+async function openNativeShare() {
   const fortune = getFortuneContent(state.selectedFortune.id);
   const shareData = {
     title: lotShortLabel(fortune) + ' · Guanyin Love',
-    text: buildShareText(),
-    url: window.location.href.split('#')[0]
+    text: buildFullShareText(),
+    url: getShareUrl()
   };
-
   if (navigator.share) {
     try {
       await navigator.share(shareData);
-      return;
+      showToast(t('shareThanks'));
+      return true;
     } catch (error) {
-      if (error && error.name === 'AbortError') return;
+      if (error && error.name === 'AbortError') return true;
     }
   }
-  await copyResult(t('shareFallback'));
+  return false;
+}
+
+async function shareResult() {
+  // On devices that support it, the OS share sheet already lists every
+  // installed app (Instagram, Messages, Mail, Notes, etc.), so offer that
+  // directly as "More apps..." inside the menu rather than replacing the menu.
+  toggleShareMenu();
+}
+
+const SHARE_LINKS = {
+  facebook: function (url, _text) {
+    return 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url);
+  },
+  x: function (url, text) {
+    return 'https://twitter.com/intent/tweet?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text);
+  },
+  line: function (url, text) {
+    return 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text);
+  },
+  whatsapp: function (_url, text) {
+    return 'https://wa.me/?text=' + encodeURIComponent(text);
+  },
+  telegram: function (url, text) {
+    return 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text);
+  },
+  email: function (_url, text) {
+    const fortune = getFortuneContent(state.selectedFortune.id);
+    const subject = lotShortLabel(fortune) + ' · Guanyin Love';
+    return 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+  }
+};
+
+async function handleShareMenuClick(event) {
+  const chip = event.target.closest('.share-chip');
+  if (chip) {
+    if (elements.shareCaptionInput) {
+      elements.shareCaptionInput.value = chip.getAttribute('data-caption') || '';
+      elements.shareCaptionInput.focus();
+    }
+    document.querySelectorAll('.share-chip').forEach(function (el) {
+      el.classList.toggle('is-active', el === chip);
+    });
+    return;
+  }
+
+  const button = event.target.closest('.share-menu-item');
+  if (!button) return;
+  const kind = button.getAttribute('data-share');
+
+  if (kind === 'copy') {
+    closeShareMenu();
+    await copyResult(t('copied'), true);
+    return;
+  }
+
+  if (kind === 'more') {
+    closeShareMenu();
+    const handled = await openNativeShare();
+    if (!handled) await copyResult(t('shareFallback'), true);
+    return;
+  }
+
+  const builder = SHARE_LINKS[kind];
+  if (!builder) return;
+  const url = getShareUrl();
+  const text = buildFullShareText();
+  closeShareMenu();
+  window.open(builder(url, text), '_blank', 'noopener,width=640,height=640');
+  showToast(t('shareThanks'));
 }
 
 function showToast(message) {
@@ -1268,6 +1378,8 @@ function cacheElements() {
     resultBack: byId('result-back'),
     resultRedraw: byId('result-redraw'),
     shareResult: byId('share-result'),
+    shareMenu: byId('share-menu'),
+    shareCaptionInput: byId('share-caption-input'),
     copyResult: byId('copy-result'),
     printResult: byId('print-result'),
     toast: byId('toast')
@@ -1296,6 +1408,7 @@ function bindEvents() {
   elements.resultBack.addEventListener('click', function () { closeResult(); });
   elements.resultRedraw.addEventListener('click', function () { closeResult({ redraw: true }); });
   elements.shareResult.addEventListener('click', shareResult);
+  if (elements.shareMenu) elements.shareMenu.addEventListener('click', handleShareMenuClick);
   elements.copyResult.addEventListener('click', function () { copyResult(); });
   elements.printResult.addEventListener('click', function () { window.print(); });
   elements.clearHistory.addEventListener('click', clearHistory);

@@ -414,10 +414,30 @@
         <span data-i18n="backHome">Back</span>
       </button>
       <div class="result-brand"><span aria-hidden="true">G</span><b data-i18n="fullReading">Full reading</b></div>
-      <button class="icon-button" id="share-result" type="button">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/></svg>
-        <span data-i18n="share">Share</span>
-      </button>
+      <div class="share-wrap">
+        <button class="icon-button" id="share-result" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="share-menu">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/></svg>
+          <span data-i18n="share">Share</span>
+        </button>
+        <div class="share-menu" id="share-menu" role="menu" hidden>
+          <div class="share-caption">
+            <div class="share-caption-chips">
+              <button class="share-chip" type="button" data-caption="😲 This is scary accurate.">😲 Scary accurate</button>
+              <button class="share-chip" type="button" data-caption="🙏 You should try this.">🙏 You should try this</button>
+              <button class="share-chip" type="button" data-caption="✨ Sharing this with you.">✨ Sharing this</button>
+            </div>
+            <input type="text" id="share-caption-input" class="share-caption-input" maxlength="140" placeholder="Add your own caption (optional)">
+          </div>
+          <button class="share-menu-item" data-share="facebook" type="button" role="menuitem">Facebook</button>
+          <button class="share-menu-item" data-share="x" type="button" role="menuitem">X / Twitter</button>
+          <button class="share-menu-item" data-share="line" type="button" role="menuitem">LINE</button>
+          <button class="share-menu-item" data-share="whatsapp" type="button" role="menuitem">WhatsApp</button>
+          <button class="share-menu-item" data-share="telegram" type="button" role="menuitem">Telegram</button>
+          <button class="share-menu-item" data-share="email" type="button" role="menuitem">Email</button>
+          <button class="share-menu-item" id="share-more" data-share="more" type="button" role="menuitem">More apps…</button>
+          <button class="share-menu-item" data-share="copy" type="button" role="menuitem">Copy text</button>
+        </div>
+      </div>
     </header>
 
     <main class="result-main" id="result-main">
