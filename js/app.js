@@ -365,7 +365,7 @@ async function startDrawing(event) {
 
   const formData = new FormData(elements.questionForm);
   state.topic = formData.get('topic') || 'General';
-  state.question = elements.questionInput.value.trim();
+  state.question = '';
   state.selectedFortune = fortune;
   state.stage = 'centering';
 
@@ -461,8 +461,6 @@ function resetOracle(options) {
   state.question = '';
   state.topic = 'General';
   elements.questionForm.reset();
-  elements.questionInput.value = '';
-  elements.questionCount.textContent = '0';
   elements.previewSection.hidden = true;
   elements.drawStatus.textContent = '';
   elements.visualStage.classList.remove('is-centering', 'is-drawing', 'is-revealing');
@@ -478,7 +476,8 @@ function resetOracle(options) {
     });
   }
   window.setTimeout(function () {
-    elements.questionInput.focus({ preventScroll: true });
+    const firstTopic = elements.questionForm.querySelector('input[name="topic"]');
+    if (firstTopic) firstTopic.focus({ preventScroll: true });
   }, reducedMotion.matches ? 0 : 350);
 }
 
@@ -903,7 +902,7 @@ function showSample() {
   state.isSample = true;
   state.selectedFortune = sample;
   state.topic = 'Wealth';
-  state.question = 'When will my money situation finally get better?';
+  state.question = '';
   renderResult();
   const banner = make('div', 'sample-banner');
   banner.appendChild(make('p', '', t('sampleBanner')));
@@ -1212,8 +1211,6 @@ function cacheElements() {
   Object.assign(elements, {
     siteShell: byId('site-shell'),
     questionForm: byId('question-form'),
-    questionInput: byId('question-input'),
-    questionCount: byId('question-count'),
     drawBtn: byId('draw-btn'),
     fullPriceNote: byId('full-price-note'),
     drawStatus: byId('draw-status'),
@@ -1265,9 +1262,6 @@ function cacheElements() {
 
 function bindEvents() {
   elements.questionForm.addEventListener('submit', startDrawing);
-  elements.questionInput.addEventListener('input', function () {
-    elements.questionCount.textContent = String(elements.questionInput.value.length);
-  });
   elements.unlockBtn.addEventListener('click', openPayment);
   byId('sample-btn').addEventListener('click', showSample);
   byId('payment-sample-btn').addEventListener('click', showSample);
