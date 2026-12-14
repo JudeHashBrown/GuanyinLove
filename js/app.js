@@ -62,6 +62,8 @@ const I18N = {
     factTopics: 'areas of focus',
     factUploads: 'questions uploaded',
     faqOriginQ: 'Where do these readings come from?',
+    faqOriginA: 'The hundred lots come from the classical Guanyin oracle used in temples across the Chinese-speaking world. Each poem is retold here in our own plain English. With thanks to the temples and teachers whose published readings first helped us understand these lots. This website is independent and not affiliated with any temple.',
+    aboutThanks: 'With gratitude to Wujia Longcheng Temple, whose published lot collection we referred to. This website is independent and not affiliated with the temple.',
     faqRepeatQ: 'Should I draw repeatedly for the same question?',
     faqRepeatA: 'It is usually more helpful to live with the first reading for a while. If the question and circumstances have not changed, repeated draws may only amplify anxiety.',
     faqPaymentQ: 'How does payment work?',
@@ -154,7 +156,306 @@ const I18N = {
     toneMixed: 'GOOD WITH PATIENCE',
     toneCareful: 'PROCEED WITH CARE',
     generalGuidance: 'Read this lot as a view of your situation as a whole. Notice the line that moves you first, then consider the three areas below.',
-    reflectionFallback: 'Which part of this lot deserves a slower, more honest look?'
+    reflectionFallback: 'Which part of this lot deserves a slower, more honest look?',
+    lotWord: 'Lot'
+  },
+  es: {
+    brand: 'Guanyin Love',
+    navRitual: 'El ritual',
+    navAbout: 'Sobre el oráculo',
+    eyebrow: 'UN PENSAMIENTO EN CALMA · UNA MIRADA MÁS CLARA',
+    heroTitle: 'Guarda una pregunta.<br><em>Saca una reflexión.</em>',
+    heroIntro: 'Deja el ruido a un lado y trae a la mente una pregunta sincera. El oráculo no decide por ti; te ofrece otra forma de ver las cosas.',
+    progressAsk: 'Pregunta',
+    progressStill: 'Haz silencio',
+    progressReceive: 'Recibe',
+    topicLegend: '¿Qué tienes en mente?',
+    topicGeneral: 'General',
+    topicLove: 'Amor',
+    topicCareer: 'Trabajo',
+    topicWealth: 'Dinero',
+    questionLabel: 'Escribe tu pregunta',
+    questionOptional: 'Opcional',
+    questionPlaceholder: 'Por ejemplo: ¿Cómo debería afrontar el cambio que se acerca?',
+    privacyNote: 'Tu pregunta se queda en este dispositivo y nunca se sube a ningún servidor',
+    drawButton: 'SACAR UN ORÁCULO',
+    freePreview: 'El número y la primera pista son gratis',
+    fullPrice: 'Lectura completa · US$5',
+    visualCaption: 'Respira hondo tres veces, luego saca tu suerte',
+    previewKicker: 'TU SUERTE',
+    yourQuestion: 'LA PREGUNTA EN TU CORAZÓN',
+    unlockButton: 'DESBLOQUEAR LA LECTURA COMPLETA',
+    redrawButton: 'Hacer otra pregunta',
+    trustPrivateTitle: 'Privado desde el diseño',
+    trustPrivateText: 'Tu pregunta se queda en este dispositivo',
+    trustReflectTitle: 'Reflexión, no destino',
+    trustReflectText: 'Usa la lectura como un espejo',
+    trustCareTitle: 'Una guía amable',
+    trustCareText: 'Nunca sustituye el consejo de un profesional',
+    historyKicker: 'GUARDADO SOLO EN ESTE DISPOSITIVO',
+    historyTitle: 'Lecturas recientes',
+    clearHistory: 'Borrar historial',
+    ritualKicker: 'TRES RESPIROS PARA VOLVER AL PRESENTE',
+    ritualTitle: 'Cómo sacar un oráculo para este momento',
+    ritualIntro: 'Una lectura con sentido empieza dejando que la pregunta se asiente.',
+    ritualOneTitle: 'Una pregunta sincera',
+    ritualOneText: 'Enfoca tu atención en lo único que más te importa ahora mismo. La sinceridad hace que tu propia voz se escuche con más claridad.',
+    ritualTwoTitle: 'Tres respiros en calma',
+    ritualTwoText: 'Respira despacio tres veces. No des por hecho que será bueno o malo, y no sigas sacando lecturas hasta conseguir la respuesta que quieres.',
+    ritualThreeTitle: 'Encuentra el siguiente paso',
+    ritualThreeText: 'Trata la lectura como un espejo. Quédate con la frase que te toque, y luego elige tú misma un pequeño paso a seguir.',
+    aboutKicker: 'IMÁGENES TRADICIONALES · LENGUAJE ACTUAL',
+    aboutTitle: 'El oráculo ofrece una mirada. La respuesta sigue siendo tuya.',
+    aboutText: 'Esta edición presenta los 100 oráculos tradicionales de Guanyin en un español claro y cercano. Cada lectura conserva el espíritu del poema clásico y su consejo, pero habla como lo haría una amiga de confianza.',
+    factLots: 'oráculos tradicionales',
+    factTopics: 'áreas de la vida',
+    factUploads: 'preguntas compartidas',
+    faqOriginQ: '¿De dónde vienen estas lecturas?',
+    faqOriginA: 'Los cien oráculos provienen del oráculo clásico de Guanyin que se usa en templos de todo el mundo chino. Cada poema se cuenta aquí en nuestro propio español sencillo. Con gratitud a los templos y maestros cuyas lecturas publicadas nos ayudaron a entender estos oráculos. Este sitio es independiente y no está afiliado a ningún templo.',
+    aboutThanks: 'Con gratitud al Templo Wujia Longcheng, cuya colección publicada de oráculos consultamos. Este sitio es independiente y no está afiliado al templo.',
+    faqRepeatQ: '¿Debería sacar varias veces la misma pregunta?',
+    faqRepeatA: 'Suele ser más útil quedarte un tiempo con la primera lectura. Si la pregunta y las circunstancias no han cambiado, sacar varias veces solo puede aumentar la ansiedad.',
+    faqPaymentQ: '¿Cómo funciona el pago?',
+    faqPaymentA: 'Cada lectura completa cuesta US$5, con pago seguro a través de Gumroad. Después de pagar, abre el enlace de tu recibo de Gumroad para ver tu lectura. Si se abre en otro navegador, solo escribe el número del oráculo que sacaste.',
+    faqRefundQ: '¿Puedo pedir un reembolso?',
+    faqRefundA: 'Sí. Si no pudiste abrir tu lectura, te cobraron dos veces, o simplemente sientes que no era para ti, escribe a guanyinlovewhisper@gmail.com dentro de los 30 días de la compra con el correo de tu recibo de Gumroad, y te devolveremos el dinero por completo. Sin resentimientos, nunca.',
+    faqDisclaimerQ: '¿Qué es esta lectura, y qué no es?',
+    faqDisclaimerA: 'Cada lectura se ofrece para apreciación cultural, consuelo y reflexión personal. No predice el futuro y no sustituye el consejo médico, psicológico, legal, financiero ni de ningún otro profesional. Por favor no la uses en lugar de un profesional calificado para decisiones importantes. Si estás en crisis o pensando en hacerte daño, contacta de inmediato a tu línea de emergencia local o a una línea de crisis — mereces un apoyo real.',
+    footerCrisis: 'Si estás en crisis, por favor contacta a tu línea de emergencia local o a una línea de crisis.',
+    lotReminder: 'Por favor recuerda tu número de oráculo: {lot}. Si el enlace de tu recibo se abre en otro navegador, te lo pedirán.',
+    claimMessage: 'Gracias por tu ofrenda. ¿Qué número sacaste? Escríbelo y aparecerá tu lectura completa.',
+    claimLabel: 'Tu número de oráculo',
+    claimSubmit: 'VER MI LECTURA',
+    claimNew: 'No lo recuerdo — déjame sacar un oráculo nuevo',
+    claimError: 'Por favor escribe un número del 1 al {max}.',
+    claimTitle: 'Tu lectura está desbloqueada',
+    claimKicker: 'GRACIAS',
+    claimNewToast: 'Tu lectura sigue desbloqueada. Saca tu oráculo y toca Desbloquear la lectura completa.',
+    gumroadMessage: 'El pago se abre de forma segura en Gumroad. Después de pagar, abre el enlace de tu recibo y tu lectura completa aparecerá aquí.',
+    gumroadBuy: 'DESBLOQUEAR POR US$5',
+    gumroadUnlocked: 'Gracias. Tu lectura completa está desbloqueada.',
+    gumroadCredit: 'Gracias. Tu lectura está desbloqueada — saca tu oráculo y toca Desbloquear la lectura completa.',
+    footerDisclaimer: 'Solo para apreciación cultural y reflexión personal. No sustituye el consejo médico, legal, financiero ni de ningún otro profesional.',
+    paymentKicker: 'LECTURA COMPLETA',
+    paymentTitle: 'Tómate tu tiempo con este oráculo',
+    paymentDescription: 'No solo la última línea — la lectura completa de tu oráculo.',
+    includesTitle: 'TU LECTURA COMPLETA INCLUYE',
+    includesItems: [
+      'La respuesta corta a tu pregunta',
+      'El poema completo en español sencillo',
+      'Lo que este oráculo realmente te está diciendo',
+      'Guía personal para lo que preguntaste',
+      'Guía de amor, trabajo y dinero',
+      'Una cosa que hacer ahora + una pregunta para quedarte con ella',
+      'La lectura tradicional y la fuente original en chino'
+    ],
+    sampleButton: 'Ver una lectura de muestra completa →',
+    sampleBanner: 'LECTURA DE MUESTRA · Así es cada lectura completa',
+    sampleCta: 'Sacar mi propio oráculo',
+    founderOn: 'El acceso de fundadora está activado en este dispositivo. Aquí cada lectura completa es gratis.',
+    founderOff: 'El acceso de fundadora se desactivó en este dispositivo.',
+    founderPrice: 'FUNDADORA · GRATIS',
+    trialPrice: 'PRIMERA LECTURA GRATIS',
+    trialGift: 'Tu primera lectura completa es un regalo de Guanyin Love. Las siguientes cuestan US$5.',
+    demoBadge: 'MODO VISTA PREVIA',
+    whisperLockHint: 'El resto del susurro de Guanyin se abre con tu lectura completa.',
+    demoMessage: 'Los pagos aún no están activos, así que esta lectura completa está disponible gratis en la vista previa.',
+    demoUnlock: 'VER LA LECTURA COMPLETA GRATIS',
+    paymentLoading: 'Preparando el pago…',
+    paymentError: 'El pago no puede conectarse ahora mismo. Por favor intenta de nuevo en un momento.',
+    retry: 'Intentar de nuevo',
+    paymentFootnote: 'Al continuar, reconoces que esta lectura es solo para cultura y reflexión.',
+    backHome: 'Volver',
+    fullReading: 'Lectura completa',
+    share: 'Compartir',
+    copyText: 'Copiar lectura',
+    savePrint: 'Imprimir / Guardar PDF',
+    askAgain: 'Trae una nueva pregunta',
+    centeringStatus: 'Respira despacio y deja que la pregunta se asiente…',
+    drawingStatus: 'El recipiente se mueve. Un oráculo está llegando hasta ti…',
+    revealedStatus: 'El oráculo ha caído. Mira lo que refleja este momento.',
+    drawError: 'Las lecturas no pudieron cargarse. Por favor actualiza la página e intenta de nuevo.',
+    modernReading: 'Interpretación actual',
+    overallReading: 'EL CORAZÓN DE ESTE ORÁCULO',
+    imageryTitle: 'Imagen y contexto',
+    focusTitle: 'Para lo que preguntaste',
+    dimensionsTitle: 'Tres áreas de la vida',
+    reflectionLabel: 'UNA PREGUNTA PARA QUEDARTE CON ELLA',
+    sourceBadge: 'EDICIÓN DE TEMPLO',
+    sourceEdition: 'Edición tradicional de 100 oráculos',
+    sourceLink: 'Ver la fuente original en chino',
+    resultDisclaimer: 'Toma esta lectura como punto de partida para reflexionar, no como garantía sobre el futuro. Para decisiones de salud, legales, de inversión o grandes decisiones de vida, busca el consejo de un profesional calificado.',
+    copied: 'Lectura copiada',
+    shareFallback: 'Texto para compartir copiado',
+    paymentCancelled: 'El pago fue cancelado. Tu oráculo sigue aquí.',
+    paymentProcessing: 'Confirmando el pago. Por favor mantén esta página abierta…',
+    paymentFailed: 'El pago no se completó. Por favor intenta de nuevo más tarde.',
+    historyCleared: 'Historial de lecturas borrado de este dispositivo',
+    close: 'Cerrar',
+    pageTitle: 'Oráculo de Guanyin gratis – Oráculos de templo en línea | Guanyin Love',
+    metaDescription: 'Saca uno de los 100 oráculos tradicionales de Guanyin, con lecturas en español sencillo para el amor, el trabajo y el dinero. Tu primera lectura completa es gratis.',
+    imageAlt: 'Un recipiente de varillas de la suerte de cinabrio en el patio de un templo de montaña al atardecer',
+    shortAnswer: 'LA RESPUESTA CORTA',
+    verseLabel: 'EL VERSO QUE SACASTE',
+    plainMeaningTitle: 'Lo que este oráculo te está diciendo',
+    actionLabel: 'UNA COSA QUE HACER AHORA',
+    traditionalTitle: 'La lectura tradicional',
+    traditionalHint: 'Toca para leer la interpretación clásica de este verso',
+    toneGood: 'SE INCLINA A FAVOR',
+    toneMixed: 'BUENO CON PACIENCIA',
+    toneCareful: 'PROCEDE CON CUIDADO',
+    generalGuidance: 'Lee este oráculo como una mirada a tu situación en conjunto. Fíjate primero en la línea que más te toque, y luego revisa las tres áreas de abajo.',
+    reflectionFallback: '¿Qué parte de este oráculo merece una mirada más lenta y más honesta?',
+    lotWord: 'Lote'
+  },
+  fr: {
+    brand: 'Guanyin Love',
+    navRitual: 'Le rituel',
+    navAbout: 'À propos de l’oracle',
+    eyebrow: 'UNE PENSÉE APAISÉE · UN REGARD PLUS CLAIR',
+    heroTitle: 'Garde une question en tête.<br><em>Tire une réflexion.</em>',
+    heroIntro: 'Mets le bruit de côté et porte à l’esprit une question sincère. L’oracle ne décide pas à ta place ; il t’offre une autre façon de voir.',
+    progressAsk: 'Demande',
+    progressStill: 'Fais silence',
+    progressReceive: 'Reçois',
+    topicLegend: 'Qu’as-tu en tête ?',
+    topicGeneral: 'Général',
+    topicLove: 'Amour',
+    topicCareer: 'Carrière',
+    topicWealth: 'Argent',
+    questionLabel: 'Écris ta question',
+    questionOptional: 'Facultatif',
+    questionPlaceholder: 'Par exemple : Comment devrais-je accueillir le changement à venir ?',
+    privacyNote: 'Ta question reste sur cet appareil et n’est jamais envoyée en ligne',
+    drawButton: 'TIRER UN ORACLE',
+    freePreview: 'Le numéro et le premier aperçu sont gratuits',
+    fullPrice: 'Lecture complète · US$5',
+    visualCaption: 'Prends trois respirations calmes, puis tire',
+    previewKicker: 'TON TIRAGE',
+    yourQuestion: 'LA QUESTION DANS TON CŒUR',
+    unlockButton: 'DÉBLOQUER LA LECTURE COMPLÈTE',
+    redrawButton: 'Poser une autre question',
+    trustPrivateTitle: 'Confidentiel par nature',
+    trustPrivateText: 'Ta question reste sur cet appareil',
+    trustReflectTitle: 'Une réflexion, pas un destin',
+    trustReflectText: 'Utilise la lecture comme un miroir',
+    trustCareTitle: 'Une guidance bienveillante',
+    trustCareText: 'Ne remplace jamais l’avis d’un professionnel',
+    historyKicker: 'ENREGISTRÉ UNIQUEMENT SUR CET APPAREIL',
+    historyTitle: 'Lectures récentes',
+    clearHistory: 'Effacer l’historique',
+    ritualKicker: 'TROIS RESPIRATIONS POUR REVENIR AU PRÉSENT',
+    ritualTitle: 'Comment tirer un oracle pour cet instant',
+    ritualIntro: 'Un tirage qui a du sens commence par laisser la question se poser.',
+    ritualOneTitle: 'Une question sincère',
+    ritualOneText: 'Concentre ton attention sur la seule chose qui compte vraiment en ce moment. La sincérité rend ta propre voix plus facile à entendre.',
+    ritualTwoTitle: 'Trois respirations calmes',
+    ritualTwoText: 'Respire lentement, trois fois. Ne suppose pas que ce sera bon ou mauvais, et ne continue pas à tirer jusqu’à obtenir la réponse que tu veux.',
+    ritualThreeTitle: 'Trouve la prochaine étape',
+    ritualThreeText: 'Considère la lecture comme un miroir. Garde la phrase qui te touche, puis choisis toi-même une petite action à ta mesure.',
+    aboutKicker: 'IMAGES TRADITIONNELLES · LANGAGE D’AUJOURD’HUI',
+    aboutTitle: 'L’oracle offre un point de vue. La réponse t’appartient toujours.',
+    aboutText: 'Cette édition présente les 100 oracles traditionnels de Guanyin dans un français simple et chaleureux. Chaque lecture garde l’esprit du poème classique et son conseil, tout en parlant comme le ferait une amie de confiance.',
+    factLots: 'oracles traditionnels',
+    factTopics: 'domaines de vie',
+    factUploads: 'questions partagées',
+    faqOriginQ: 'D’où viennent ces lectures ?',
+    faqOriginA: 'Les cent oracles viennent de l’oracle classique de Guanyin utilisé dans les temples du monde chinois. Chaque poème est raconté ici dans notre propre français simple. Avec nos remerciements aux temples et aux maîtres dont les lectures publiées nous ont d’abord aidés à comprendre ces oracles. Ce site est indépendant et n’est affilié à aucun temple.',
+    aboutThanks: 'Avec gratitude envers le temple Wujia Longcheng, dont nous avons consulté la collection d’oracles publiée. Ce site est indépendant et n’est pas affilié au temple.',
+    faqRepeatQ: 'Dois-je tirer plusieurs fois pour la même question ?',
+    faqRepeatA: 'Il est généralement plus utile de vivre un moment avec la première lecture. Si la question et les circonstances n’ont pas changé, tirer plusieurs fois ne fait souvent qu’amplifier l’anxiété.',
+    faqPaymentQ: 'Comment fonctionne le paiement ?',
+    faqPaymentA: 'Chaque lecture complète coûte US$5, payée en toute sécurité via Gumroad. Après le paiement, ouvre le lien de ton reçu Gumroad pour voir ta lecture. S’il s’ouvre dans un autre navigateur, saisis simplement le numéro de l’oracle que tu as tiré.',
+    faqRefundQ: 'Puis-je me faire rembourser ?',
+    faqRefundA: 'Oui. Si tu n’as pas pu ouvrir ta lecture, si tu as été débité deux fois, ou si tu sens simplement que ce n’était pas pour toi, écris à guanyinlovewhisper@gmail.com dans les 30 jours suivant l’achat avec l’e-mail de ton reçu Gumroad, et tu seras intégralement remboursé. Sans rancune, jamais.',
+    faqDisclaimerQ: 'Qu’est-ce que cette lecture — et que n’est-elle pas ?',
+    faqDisclaimerA: 'Chaque lecture est proposée pour l’appréciation culturelle, le réconfort et la réflexion personnelle. Elle ne prédit pas l’avenir et ne constitue pas un avis médical, psychologique, juridique, financier ou autre avis professionnel. Merci de ne pas l’utiliser à la place d’un professionnel qualifié pour des décisions importantes. Si tu es en crise ou si tu penses à te faire du mal, contacte immédiatement ton numéro d’urgence local ou une ligne d’écoute — tu mérites un vrai soutien.',
+    footerCrisis: 'Si tu es en crise, contacte ton numéro d’urgence local ou une ligne d’écoute.',
+    lotReminder: 'Note bien le numéro de ton oracle : {lot}. Si le lien de ton reçu s’ouvre dans un autre navigateur, il te sera demandé.',
+    claimMessage: 'Merci pour ton offrande. Quel numéro as-tu tiré ? Saisis-le et ta lecture complète apparaîtra.',
+    claimLabel: 'Ton numéro d’oracle',
+    claimSubmit: 'VOIR MA LECTURE',
+    claimNew: 'Je ne me souviens pas — laisse-moi tirer un nouvel oracle',
+    claimError: 'Merci de saisir un numéro entre 1 et {max}.',
+    claimTitle: 'Ta lecture est débloquée',
+    claimKicker: 'MERCI',
+    claimNewToast: 'Ta lecture est toujours débloquée. Tire ton oracle, puis touche Débloquer la lecture complète.',
+    gumroadMessage: 'Le paiement s’ouvre en toute sécurité sur Gumroad. Après le paiement, ouvre le lien de ton reçu et ta lecture complète apparaîtra ici.',
+    gumroadBuy: 'DÉBLOQUER POUR US$5',
+    gumroadUnlocked: 'Merci. Ta lecture complète est débloquée.',
+    gumroadCredit: 'Merci. Ta lecture est débloquée — tire ton oracle puis touche Débloquer la lecture complète.',
+    footerDisclaimer: 'Uniquement pour l’appréciation culturelle et la réflexion personnelle. Ne remplace aucun avis médical, juridique, financier ou autre avis professionnel.',
+    paymentKicker: 'LECTURE COMPLÈTE',
+    paymentTitle: 'Prends ton temps avec cet oracle',
+    paymentDescription: 'Pas seulement la dernière ligne — la lecture complète de ton oracle.',
+    includesTitle: 'TA LECTURE COMPLÈTE COMPREND',
+    includesItems: [
+      'La réponse courte à ta question',
+      'Le poème complet en français simple',
+      'Ce que cet oracle te dit vraiment',
+      'Un conseil personnel pour ta question',
+      'Des conseils pour l’amour, la carrière et l’argent',
+      'Une chose à faire maintenant + une question à garder',
+      'La lecture traditionnelle et la source originale en chinois'
+    ],
+    sampleButton: 'Voir un exemple de lecture complète →',
+    sampleBanner: 'EXEMPLE DE LECTURE · Voici à quoi ressemble chaque lecture complète',
+    sampleCta: 'Tirer mon propre oracle',
+    founderOn: 'L’accès fondatrice est activé sur cet appareil. Ici, chaque lecture complète est gratuite.',
+    founderOff: 'L’accès fondatrice a été désactivé sur cet appareil.',
+    founderPrice: 'FONDATRICE · GRATUIT',
+    trialPrice: 'PREMIÈRE LECTURE GRATUITE',
+    trialGift: 'Ta première lecture complète est un cadeau de Guanyin Love. Les suivantes coûtent US$5.',
+    demoBadge: 'MODE APERÇU',
+    whisperLockHint: 'La suite du murmure de Guanyin s’ouvre avec ta lecture complète.',
+    demoMessage: 'Les paiements ne sont pas encore actifs, donc cette lecture complète est disponible gratuitement en aperçu.',
+    demoUnlock: 'VOIR LA LECTURE COMPLÈTE GRATUITEMENT',
+    paymentLoading: 'Préparation du paiement…',
+    paymentError: 'Le paiement ne peut pas se connecter pour le moment. Merci de réessayer bientôt.',
+    retry: 'Réessayer',
+    paymentFootnote: 'En continuant, tu reconnais que cette lecture est proposée à titre culturel et de réflexion uniquement.',
+    backHome: 'Retour',
+    fullReading: 'Lecture complète',
+    share: 'Partager',
+    copyText: 'Copier la lecture',
+    savePrint: 'Imprimer / Enregistrer en PDF',
+    askAgain: 'Pose une nouvelle question',
+    centeringStatus: 'Respire lentement et laisse la question se poser…',
+    drawingStatus: 'Le vase s’agite. Un oracle est en train de te trouver…',
+    revealedStatus: 'L’oracle est tombé. Regarde ce que cet instant reflète.',
+    drawError: 'Les lectures n’ont pas pu se charger. Merci d’actualiser la page et de réessayer.',
+    modernReading: 'Interprétation actuelle',
+    overallReading: 'LE CŒUR DE CET ORACLE',
+    imageryTitle: 'Image et contexte',
+    focusTitle: 'Pour ta question',
+    dimensionsTitle: 'Trois domaines de vie',
+    reflectionLabel: 'UNE QUESTION À GARDER',
+    sourceBadge: 'ÉDITION DE TEMPLE',
+    sourceEdition: 'Édition traditionnelle de 100 oracles',
+    sourceLink: 'Voir la source originale en chinois',
+    resultDisclaimer: 'Prends cette lecture comme une invitation à la réflexion, pas comme une garantie sur l’avenir. Pour des décisions de santé, juridiques, d’investissement ou des décisions de vie importantes, consulte un professionnel qualifié.',
+    copied: 'Lecture copiée',
+    shareFallback: 'Texte à partager copié',
+    paymentCancelled: 'Le paiement a été annulé. Ton oracle est toujours là.',
+    paymentProcessing: 'Confirmation du paiement. Merci de garder cette page ouverte…',
+    paymentFailed: 'Le paiement n’a pas abouti. Merci de réessayer plus tard.',
+    historyCleared: 'Historique des lectures effacé de cet appareil',
+    close: 'Fermer',
+    pageTitle: 'Oracle de Guanyin gratuit – Oracles de temple en ligne | Guanyin Love',
+    metaDescription: 'Tire l’un des 100 oracles traditionnels de Guanyin, avec des lectures en français simple pour l’amour, la carrière et l’argent. Ta première lecture complète est gratuite.',
+    imageAlt: 'Un vase de baguettes porte-bonheur en cinabre dans la cour d’un temple de montagne au crépuscule',
+    shortAnswer: 'LA RÉPONSE COURTE',
+    verseLabel: 'LE VERS QUE TU AS TIRÉ',
+    plainMeaningTitle: 'Ce que cet oracle te dit',
+    actionLabel: 'UNE CHOSE À FAIRE MAINTENANT',
+    traditionalTitle: 'La lecture traditionnelle',
+    traditionalHint: 'Touche pour lire l’interprétation classique de ce vers',
+    toneGood: 'PLUTÔT FAVORABLE',
+    toneMixed: 'BON AVEC PATIENCE',
+    toneCareful: 'PROCÈDE AVEC PRUDENCE',
+    generalGuidance: 'Lis cet oracle comme un regard sur ta situation dans son ensemble. Remarque d’abord la ligne qui te touche, puis considère les trois domaines ci-dessous.',
+    reflectionFallback: 'Quelle partie de cet oracle mérite un regard plus lent et plus honnête ?',
+    lotWord: 'Lot'
   }
 };
 
@@ -189,8 +490,11 @@ function byId(id) {
   return document.getElementById(id);
 }
 
+const CURRENT_LANG = (window.SITE_LANG && I18N[window.SITE_LANG]) ? window.SITE_LANG : 'en';
+
 function t(key) {
-  return I18N.en[key] || key;
+  const dict = I18N[CURRENT_LANG] || I18N.en;
+  return dict[key] || I18N.en[key] || key;
 }
 
 function make(tagName, className, text) {
@@ -275,7 +579,7 @@ function topicLabel(topic) {
 
 function lotShortLabel(fortune) {
   if (!fortune) return '';
-  return 'Lot ' + String(fortune.id).padStart(2, '0');
+  return t('lotWord') + ' ' + String(fortune.id).padStart(2, '0');
 }
 
 function setProgress(activeStep) {
@@ -287,7 +591,7 @@ function setProgress(activeStep) {
 }
 
 function applyEnglishCopy() {
-  document.documentElement.lang = 'en';
+  document.documentElement.lang = CURRENT_LANG;
   document.title = t('pageTitle');
 
   const description = document.querySelector('meta[name="description"]');
@@ -365,7 +669,7 @@ async function startDrawing(event) {
 
   const formData = new FormData(elements.questionForm);
   state.topic = formData.get('topic') || 'General';
-  state.question = elements.questionInput.value.trim();
+  state.question = '';
   state.selectedFortune = fortune;
   state.stage = 'centering';
 
@@ -461,8 +765,6 @@ function resetOracle(options) {
   state.question = '';
   state.topic = 'General';
   elements.questionForm.reset();
-  elements.questionInput.value = '';
-  elements.questionCount.textContent = '0';
   elements.previewSection.hidden = true;
   elements.drawStatus.textContent = '';
   elements.visualStage.classList.remove('is-centering', 'is-drawing', 'is-revealing');
@@ -477,9 +779,6 @@ function resetOracle(options) {
       block: 'start'
     });
   }
-  window.setTimeout(function () {
-    elements.questionInput.focus({ preventScroll: true });
-  }, reducedMotion.matches ? 0 : 350);
 }
 
 function getPayPalClientId() {
@@ -1106,7 +1405,7 @@ function renderHistory() {
     if (!fortune) return;
     const button = make('button', 'history-card');
     button.type = 'button';
-    button.setAttribute('aria-label', fortune.title + ' · ' + topicLabel(entry.topic));
+    button.setAttribute('aria-label', lotShortLabel(fortune) + ' · ' + topicLabel(entry.topic));
 
     const copy = make('div');
     copy.appendChild(make('h3', '', lotShortLabel(fortune)));
@@ -1212,8 +1511,6 @@ function cacheElements() {
   Object.assign(elements, {
     siteShell: byId('site-shell'),
     questionForm: byId('question-form'),
-    questionInput: byId('question-input'),
-    questionCount: byId('question-count'),
     drawBtn: byId('draw-btn'),
     fullPriceNote: byId('full-price-note'),
     drawStatus: byId('draw-status'),
@@ -1265,9 +1562,6 @@ function cacheElements() {
 
 function bindEvents() {
   elements.questionForm.addEventListener('submit', startDrawing);
-  elements.questionInput.addEventListener('input', function () {
-    elements.questionCount.textContent = String(elements.questionInput.value.length);
-  });
   elements.unlockBtn.addEventListener('click', openPayment);
   byId('sample-btn').addEventListener('click', showSample);
   byId('payment-sample-btn').addEventListener('click', showSample);
