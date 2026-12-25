@@ -219,6 +219,35 @@ svg {
   right: 0;
 }
 
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: end;
+}
+
+.lang-switch a {
+  padding: 5px 9px;
+  border: 1px solid rgba(225, 201, 141, 0.28);
+  border-radius: 7px;
+  color: #c4c4bb;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.lang-switch a:hover {
+  color: var(--brass-light);
+  border-color: var(--brass);
+}
+
+.lang-switch a[aria-current="page"] {
+  color: var(--brass-light);
+  border-color: var(--brass);
+}
+
 .oracle-hero {
   position: relative;
   min-height: calc(100dvh - 88px);

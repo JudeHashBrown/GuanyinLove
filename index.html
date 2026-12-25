@@ -14,6 +14,11 @@
   <meta property="og:description" content="Free Guanyin oracle reading online. Draw a temple fortune lot from all 100 traditional Chinese fortune sticks (kau cim) – Asian fortune telling from the same world of Chinese divination as the I Ching (Yijing), Bazi and Feng Shui, an Eastern alternative to tarot. Plain-English meanings for love, career and money.">
   <meta name="twitter:card" content="summary">
   <title>Free Guanyin Oracle – Temple Fortune Lots Online | Guanyin Love</title>
+  <link rel="canonical" href="https://guanyinlove.vercel.app/">
+  <link rel="alternate" hreflang="en" href="https://guanyinlove.vercel.app/">
+  <link rel="alternate" hreflang="es" href="https://guanyinlove.vercel.app/es/">
+  <link rel="alternate" hreflang="fr" href="https://guanyinlove.vercel.app/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://guanyinlove.vercel.app/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/temple-oracle.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="css/styles.css?v=8">
@@ -48,6 +53,12 @@
       <nav class="desktop-nav" aria-label="Page navigation">
         <a href="#ritual" data-i18n="navRitual">The ritual</a>
         <a href="#about" data-i18n="navAbout">About the oracle</a>
+      </nav>
+
+      <nav class="lang-switch" aria-label="Language">
+        <a href="/" hreflang="en" lang="en" aria-current="page">EN</a>
+        <a href="/es/" hreflang="es" lang="es">ES</a>
+        <a href="/fr/" hreflang="fr" lang="fr">FR</a>
       </nav>
     </header>
 
@@ -116,19 +127,6 @@
                   </label>
                 </div>
               </fieldset>
-
-              <label class="question-label" for="question-input">
-                <span data-i18n="questionLabel">Write your question</span>
-                <small data-i18n="questionOptional">Optional</small>
-              </label>
-              <div class="question-box">
-                <textarea id="question-input" name="question" maxlength="80" rows="2" data-i18n-placeholder="questionPlaceholder" placeholder="For example: How should I meet the change ahead?"></textarea>
-                <span class="question-count" aria-hidden="true"><b id="question-count">0</b>/80</span>
-              </div>
-              <p class="privacy-note">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-                <span data-i18n="privacyNote">Your question stays on this device and is never uploaded</span>
-              </p>
 
               <button class="primary-action" id="draw-btn" type="submit">
                 <span class="button-label" data-i18n="drawButton">DRAW A FORTUNE</span>
@@ -270,7 +268,7 @@
 
           <details>
             <summary data-i18n="faqOriginQ">Where do these readings come from?</summary>
-            <p>The hundred lots come from the classical Guanyin oracle used in temples across the Chinese-speaking world. Each poem is retold here in our own plain English. With thanks to the temples and teachers whose published readings first helped us understand these lots. This website is independent and not affiliated with any temple.</p>
+            <p data-i18n="faqOriginA">The hundred lots come from the classical Guanyin oracle used in temples across the Chinese-speaking world. Each poem is retold here in our own plain English. With thanks to the temples and teachers whose published readings first helped us understand these lots. This website is independent and not affiliated with any temple.</p>
           </details>
           <details>
             <summary data-i18n="faqRepeatQ">Should I draw repeatedly for the same question?</summary>
@@ -280,7 +278,7 @@
             <summary data-i18n="faqPaymentQ">How does payment work?</summary>
             <p data-i18n="faqPaymentA">Full readings are US$5 each, paid securely through Gumroad. After checkout, open the link in your Gumroad receipt to reveal your reading. If it opens in a different browser, just enter the lot number you drew.</p>
           </details>
-          <p class="about-thanks">With gratitude to Wujia Longcheng Temple, whose published lot collection we referred to. This website is independent and not affiliated with the temple.</p>
+          <p class="about-thanks" data-i18n="aboutThanks">With gratitude to Wujia Longcheng Temple, whose published lot collection we referred to. This website is independent and not affiliated with the temple.</p>
           <details>
             <summary data-i18n="faqRefundQ">Can I get a refund?</summary>
             <p data-i18n="faqRefundA">Yes. If you could not open your reading, were charged twice, or simply feel it was not right for you, write to guanyinlovewhisper@gmail.com within 30 days of purchase with your Gumroad receipt email, and we will refund you in full. No hard feelings, ever.</p>
